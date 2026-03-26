@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Text Humanizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="bg-glow blob-1"></div>
+    <div class="bg-glow blob-2"></div>
+
+    <div class="container glass-panel">
+        <header>
+            <h1>Text <span class="highlight">Humanizer</span></h1>
+            <p>Turnitin kullanan hocaların taa.</p>
+            <button id="settingsBtn" class="icon-btn" title="Ayarlar (API Key)">⚙️</button>
+        </header>
+
+        <main>
+            <div class="editor-grid">
+                <!-- Input Box -->
+                <div class="input-section">
+                    <label for="aiTextInput">Yapay Zeka Metni</label>
+                    <textarea id="aiTextInput"
+                        placeholder="Yapay zeka metnini buraya yapıştırın... (Önerilen: 200 kelime)"></textarea>
+                    <div class="char-count"><span id="inputCount">0</span> kelime</div>
+                </div>
+
+                <!-- Controls -->
+                <div class="controls-section" style="flex-direction: column; gap: 1rem;">
+                    <select id="languageSelect" style="background: rgba(15, 23, 42, 0.8); color: white; border: 1px solid var(--primary); border-radius: 8px; padding: 0.5rem; outline: none; font-family: inherit;">
+                        <option value="tr">Türkçe (Makale/Ödev)</option>
+                        <option value="en">English (Essay/Paper)</option>
+                    </select>
+                    <select id="humanizerMode" style="background: rgba(15, 23, 42, 0.8); color: white; border: 1px solid var(--primary); border-radius: 8px; padding: 0.5rem; outline: none; font-family: inherit;">
+                        <option value="1">Mod 1: Akademik & Doğal</option>
+                        <option value="2">Mod 2: Agresif (Sert Sözdizimi)</option>
+                        <option value="3">Mod 3: Turnitin Özel (%0 Risk & Eş Anlam Karıştırıcı)</option>
+                    </select>
+                    <button id="humanizeBtn" class="primary-btn" style="width: 100%;">
+                        <span class="btn-text">İnsanlaştır</span>
+                        <span class="loader hidden"></span>
+                    </button>
+                    <div id="modeDescription" style="font-size: 0.8rem; color: var(--text-muted); text-align: center; max-width: 200px;">
+                        Dilbilgisi olarak hatasız, hocaya vermeye uygun kaliteli metin.
+                    </div>
+                </div>
+
+                <!-- Output Box -->
+                <div class="output-section">
+                    <label for="humanTextOutput">İnsanlaştırılmış Metin</label>
+                    <textarea id="humanTextOutput" placeholder="Sonuç burada görünecek..." readonly></textarea>
+                    <div class="char-count"><span id="outputCount">0</span> kelime</div>
+                    <button id="copyBtn" class="secondary-btn hidden">Kopyala</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal hidden glass-panel">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Ayarlar</h2>
+                <button id="closeSettingsBtn" class="icon-btn">✖️</button>
+            </div>
+            <div class="modal-body">
+                <label for="apiKeyInput">Gemini API Key (Opsiyonel)</label>
+                <input type="password" id="apiKeyInput" placeholder="AI Studio'dan aldığınız Key...">
+                <p class="help-text">Anahtar girilmezse geçici bir simülasyon (mock) çalışacaktır. Ücretsiz bir <a
+                        href="https://aistudio.google.com/" target="_blank" style="color:var(--accent)">Gemini API
+                        Key</a> alarak gerçek sonuçlar elde edebilirsiniz.</p>
+            </div>
+            <div class="modal-footer">
+                <button id="saveSettingsBtn" class="primary-btn" style="width:100%">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
